@@ -466,6 +466,52 @@
       </div>
     </section>
 
+
+    <section class="talks" id="talks">
+  <div class="talks-wrap">
+    <p class="talks-cmd">$ ./slideshow --talks</p>
+    <h2>Conference Talks</h2>
+    <div class="slider">
+      <div class="track">
+      <figure class="slide">
+        <img src="assets/images/talks/1.jpg" alt="Web2 vs Web3 Security">
+        <figcaption><b>Web2 vs Web3 Security</b><span> Phoenix Summit · Dhaka, Bangladesh · 2024</span></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/images/talks/2.jpg" alt="TWeb2 vs Web3 Security">
+        <figcaption><b>Audience</b><span>Phoenix Summit · Dhaka, Bangladesh · 2024</span></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/images/talks/9.jpg" alt="Team / community photo">
+        <figcaption><b>Team / community photo</b><span>Phoenix Summit · Dhaka, Bangladesh · 2024</span></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/images/talks/10.jpg" alt="Audience Q&amp;A">
+        <figcaption><b>Audience Q&amp;A</b><span>Phoenix Summit · Dhaka, Bangladesh · 2026</span></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/images/talks/5.jpg" alt="Web3 Security 101">
+        <figcaption><b>Web3 Security 101</b><span>BootCamp · 2026</span></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/images/talks/7.jpg" alt="Web3 Security 101">
+        <figcaption><b>Web3 Security 101</b><span>BootCamp · 2026</span></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/images/talks/8.jpg" alt="TWeb3 Security 101">
+        <figcaption><b>Web3 Security 101</b><span>BootCamp · 2026</span></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/images/talks/5.jpg" alt="Hackerone BugHunt">
+        <figcaption><b>Hackerone BugHunt</b><span>BugHunt · 2026</span></figcaption>
+      </figure>
+      </div>
+      <button class="arrow prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button class="arrow next" type="button" aria-label="Next photo">&#8250;</button>
+      <div class="dots"></div>
+    </div>
+  </div>
+</section>
     <!-- ===================== CONTACT ===================== -->
     <section id="contact" class="section">
       <div class="container">
@@ -510,5 +556,48 @@
   <a href="#home" class="to-top mono" id="toTop" aria-label="Back to top">↑</a>
 
   <script src="js/main.js"></script>
+  <script>
+(() => {
+  const slider = document.querySelector('#talks .slider');
+  const track = slider.querySelector('.track');
+  const dotsBox = slider.querySelector('.dots');
+  const total = track.children.length;
+  let current = 0, timer;
+
+  const go = n => {
+    current = (n + total) % total;
+    track.scrollTo({ left: current * track.clientWidth, behavior: 'smooth' });
+    mark();
+  };
+  const mark = () => [...dotsBox.children].forEach((d, i) => d.classList.toggle('on', i === current));
+
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', 'Photo ' + (i + 1));
+    d.onclick = () => go(i);
+    dotsBox.appendChild(d);
+  }
+  slider.querySelector('.prev').onclick = () => go(current - 1);
+  slider.querySelector('.next').onclick = () => go(current + 1);
+
+  // keep dots correct after a finger swipe
+  track.addEventListener('scrollend', () => {
+    current = Math.round(track.scrollLeft / track.clientWidth);
+    mark();
+  });
+
+  // auto play every 4 seconds, pause while the visitor is using it
+  const stop = () => clearInterval(timer);
+  const play = () => {
+    stop();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(current + 1), 4000);
+  };
+  ['mouseenter', 'focusin', 'touchstart'].forEach(e => slider.addEventListener(e, stop, { passive: true }));
+  ['mouseleave', 'focusout', 'touchend'].forEach(e => slider.addEventListener(e, play));
+  mark();
+  play();
+})();
+</script>
 </body>
 </html>
